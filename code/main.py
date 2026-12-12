@@ -185,7 +185,7 @@ def creative_matches(phrase: str, ad: dict[str, Any]) -> bool:
                         ("ad_copy", "cta", "media_path", "brand"))
     hay_words = _creative_words(haystack)
     # A phrase containing "or" gives alternative approved messages.
-    alternatives = re.split(r"\\s+or\\s+", phrase, flags=re.I)
+    alternatives = re.split(r"\s+or\s+", phrase, flags=re.I)
     for alternative in alternatives:
         words = _creative_words(alternative)
         if not words:
@@ -615,8 +615,8 @@ def recommend_creative(request: dict[str, str], candidates: list[dict[str, Any]]
         reference = None
         element = "approved creative / visible message" if requirement else "headline and copy"
         proposal = (
-            "Keep the approved " + requirement +
-            " wording or asset visible; do not substitute an unapproved market or product reference."
+            "Keep the approved creative requirement visible: " + requirement +
+            ". Do not substitute an unapproved market or product reference."
             if requirement else
             "Test one message or visual change at a time. Keep audience, placement, offer, and CTA fixed "
             "so the outcome change can be attributed to the creative."
@@ -633,7 +633,7 @@ def recommend_creative(request: dict[str, str], candidates: list[dict[str, Any]]
 def propose_comparison(request: dict[str, str], creative: list[dict[str, Any]],
                        allocations: list[dict[str, Any]]) -> dict[str, Any] | None:
     question = request.get("question", "")
-    if not re.search(r"\\b(test|testable|follow[- ]?up|controlled experiment|experiment)\\b",
+    if not re.search(r"\b(test|testable|follow[- ]?up|controlled experiment|experiment)\b",
                      question, re.I):
         return None
 
@@ -684,12 +684,12 @@ def propose_comparison(request: dict[str, str], creative: list[dict[str, Any]],
         "decision_rule": decision_rule,
     }
     cost_match = re.search(
-        r"\\$(\\d+(?:\\.\\d+)?)\\s+(?:of\\s+media\\s+)?for\\s+each\\s+arm",
+        r"\$(\d+(?:\.\d+)?)\s+(?:of\s+media\s+)?for\s+each\s+arm",
         question, re.I,
     )
     if not cost_match:
         cost_match = re.search(
-            r"\\$(\\d+(?:\\.\\d+)?)\\s+per\\s+arm",
+            r"\$(\d+(?:\.\d+)?)\s+per\s+arm",
             question, re.I,
         )
     if cost_match:
