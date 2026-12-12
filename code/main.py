@@ -105,8 +105,14 @@ def percentage(numerator: float | None, denominator: float | None) -> float | No
 def settled_report(rows: list[dict[str, Any]], cutoff: str) -> tuple[dict[str, Any] | None, bool]:
     published = [row for row in rows if before(row.get("reported_on"), cutoff)]
     settled = [row for row in published if before(row.get("settles_on"), cutoff)]
-    pending = any(not before(row.get("settles_on"), cutoff) or row.get("count") is None
-                  for row in published)
+    future_report_exists = any(
+        row.get("reported_on") and str(row["reported_on"])[:10] > cutoff[:10]
+        for row in rows
+    )
+    pending = future_report_exists or any(
+        not before(row.get("settles_on"), cutoff) or row.get("count") is None
+        for row in published
+    )
     if not settled:
         return None, bool(published) or pending
     settled.sort(key=lambda row: (row.get("reported_on") or "", str(row.get("report_id") or "")))
@@ -144,10 +150,38 @@ def normalize(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip()
 
 
+def _creative_words(text: str) -> set[str]:
+    words = set()
+    for word in normalize(text).split():
+        if word in STOPWORDS or len(word) < 3:
+            continue
+        words.add(word)
+        # Basic suffix normalization: browsing -> browse, publishing -> publish.
+        if word.endswith("ing") and len(word) > 5:
+            root = word[:-3]
+            words.add(root)
+            words.add(root + "e")
+        if word.endswith("ed") and len(word) > 4:
+            words.add(word[:-2])
+        if word.endswith("s") and len(word) > 4:
+            words.add(word[:-1])
+    return words
+
+
 def creative_matches(phrase: str, ad: dict[str, Any]) -> bool:
-    haystack = normalize(" ".join(str(ad.get(key) or "") for key in ("ad_copy", "cta", "media_path")))
-    words = [word for word in normalize(phrase).split() if word not in STOPWORDS and len(word) > 2]
-    return not words or sum(word in haystack for word in words) >= max(1, math.ceil(len(words) * 0.55))
+    haystack = " ".join(str(ad.get(key) or "") for key in
+                        ("ad_copy", "cta", "media_path", "brand"))
+    hay_words = _creative_words(haystack)
+    # "A or B" in an approval note is an alternative, not a conjunction.
+    alternatives = re.split(r"\s+or\s+", phrase, flags=re.I)
+    for alternative in alternatives:
+        words = _creative_words(alternative)
+        if not words:
+            return True
+        matched = len(words.intersection(hay_words))
+        if matched >= max(1, math.ceil(len(words) * 0.45)):
+            return True
+    return False
 
 
 def required_creative(question: str) -> str | None:
@@ -223,8 +257,8 @@ def metrics_for_delivery(delivery: dict[str, Any], request: dict[str, str],
         index["outcomes"].get((delivery_id, request["success_event"]), []), cutoff
     )
     outcome = integer(outcome_row.get("count")) if outcome_row else None
-    outcome_status = "confirmed" if outcome is not None else (
-        "pending" if outcome_pending else "unavailable"
+    outcome_status = "pending" if outcome_pending else (
+        "confirmed" if outcome is not None else "unavailable"
     )
     secondary_row, secondary_pending = settled_report(
         index["secondary"].get((delivery_id, request["secondary_metric"]), []), cutoff
@@ -233,8 +267,8 @@ def metrics_for_delivery(delivery: dict[str, Any], request: dict[str, str],
     denominator = integer(secondary_row.get("denominator")) if secondary_row else None
     rate = percentage(float(numerator) if numerator is not None else None,
                       float(denominator) if denominator is not None else None)
-    secondary_status = "confirmed" if rate is not None else (
-        "pending" if secondary_pending else "unavailable"
+    secondary_status = "pending" if secondary_pending else (
+        "confirmed" if rate is not None else "unavailable"
     )
     return {
         "outcome": outcome, "outcome_status": outcome_status,
