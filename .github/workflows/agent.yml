@@ -1,0 +1,120 @@
+name: Run campaign agent
+
+on:
+  push:
+    branches:
+      - submission/december-2026
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campaign-agent
+  cancel-in-progress: true
+
+jobs:
+  scored-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out submission
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile source
+        run: python -m compileall -q code
+
+      - name: Run unit tests
+        run: python -m unittest discover -s code/tests -p "test_*.py" -v
+
+      - name: Run agent on all scored requests and evaluate
+        run: python code/main.py
+
+      - name: Validate generated CSV
+        run: |
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+
+          requests_path = Path("dataset/marketing_requests.csv")
+          output_path = Path("output.csv")
+          with requests_path.open(encoding="utf-8-sig", newline="") as f:
+              requests = list(csv.DictReader(f))
+          with output_path.open(encoding="utf-8-sig", newline="") as f:
+              reader = csv.DictReader(f)
+              rows = list(reader)
+              expected = [
+                  "case_id", "allocations_json", "unallocated_budget_usd",
+                  "decision_metrics_json", "creative_recommendations_json",
+                  "comparisons_json", "evidence_refs_json", "rationale"
+              ]
+              assert reader.fieldnames == expected, reader.fieldnames
+          assert len(rows) == len(requests) == 500, (len(rows), len(requests))
+          assert {r["case_id"] for r in rows} == {r["case_id"] for r in requests}
+          for row in rows:
+              for field in expected:
+                  if field.endswith("_json"):
+                      value = json.loads(row[field])
+                      assert isinstance(value, list), (row["case_id"], field)
+              allocations = json.loads(row["allocations_json"])
+              spent = sum(float(a["allocation_usd"]) for a in allocations)
+              unallocated = float(row["unallocated_budget_usd"])
+              request = next(r for r in requests if r["case_id"] == row["case_id"])
+              assert abs(spent + unallocated - float(request["budget_usd"])) <= 0.011, row["case_id"]
+          print(f"Validated {len(rows)} plans and all JSON/budget invariants.")
+          PY
+
+      - name: Run worked sample requests
+        run: |
+          python code/main.py --requests dataset/sample_marketing_requests.csv --output /tmp/sample_output.csv --trace /tmp/sample_traces.jsonl --skip-eval
+          python - <<'PY'
+          import csv, json
+          from pathlib import Path
+
+          with Path("dataset/sample_marketing_requests.csv").open(encoding="utf-8-sig", newline="") as f:
+              requests = list(csv.DictReader(f))
+          with Path("/tmp/sample_output.csv").open(encoding="utf-8-sig", newline="") as f:
+              reader = csv.DictReader(f)
+              rows = list(reader)
+              expected = [
+                  "case_id", "allocations_json", "unallocated_budget_usd",
+                  "decision_metrics_json", "creative_recommendations_json",
+                  "comparisons_json", "evidence_refs_json", "rationale"
+              ]
+              assert reader.fieldnames == expected, reader.fieldnames
+          assert len(rows) == len(requests) == 37, (len(rows), len(requests))
+          assert {r["case_id"] for r in rows} == {r["case_id"] for r in requests}
+          for row in rows:
+              for field in expected:
+                  if field.endswith("_json"):
+                      assert isinstance(json.loads(row[field]), list), (row["case_id"], field)
+              allocations = json.loads(row["allocations_json"])
+              request = next(r for r in requests if r["case_id"] == row["case_id"])
+              spent = sum(float(a["allocation_usd"]) for a in allocations)
+              unallocated = float(row["unallocated_budget_usd"])
+              assert abs(spent + unallocated - float(request["budget_usd"])) <= 0.011, row["case_id"]
+          print(f"Validated {len(rows)} worked sample plans.")
+          PY
+
+      - name: Package code and reports
+        run: |
+          rm -f code.zip
+          (cd code && zip -qr ../code.zip . -x "__pycache__/*" "*/__pycache__/*" ".venv/*" "*/.venv/*" "node_modules/*" "*/node_modules/*")
+
+      - name: Upload scored submission artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: december-campaign-submission
+          if-no-files-found: error
+          path: |
+            output.csv
+            code.zip
+            code/evaluation/evaluation.md
+            code/evaluation/evaluation_results.json
+            code/evaluation/usage_report.md
+            code/traces/scored_agent_traces.jsonl
