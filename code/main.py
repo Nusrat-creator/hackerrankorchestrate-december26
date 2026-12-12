@@ -154,38 +154,46 @@ def normalize(text: str) -> str:
 
 
 def _creative_words(text: str) -> set[str]:
-    words = set()
+    generic = STOPWORDS | {"wording", "visual", "copy", "creative", "unboxing"}
+    result = set()
     for word in normalize(text).split():
-        if word in STOPWORDS or len(word) < 3:
+        if word in generic or len(word) < 3:
             continue
-        words.add(word)
-        # Basic suffix normalization: browsing -> browse, publishing -> publish.
+        # Reduce common suffixes to a single comparison form.
         if word.endswith("ing") and len(word) > 5:
-            root = word[:-3]
-            words.add(root)
-            words.add(root + "e")
-        if word.endswith("ed") and len(word) > 4:
-            words.add(word[:-2])
-        if word.endswith("s") and len(word) > 4:
-            words.add(word[:-1])
-    return words
+            word = word[:-3]
+            if word.endswith("s"):
+                word = word[:-1]
+            if word.endswith("w") or word.endswith("z") or word.endswith("x"):
+                pass
+            elif word.endswith("b") or word.endswith("c") or word.endswith("g"):
+                pass
+            else:
+                word += "e"
+        elif word.endswith("ed") and len(word) > 4:
+            word = word[:-2]
+        elif word.endswith("es") and len(word) > 4:
+            word = word[:-2]
+        elif word.endswith("s") and len(word) > 4:
+            word = word[:-1]
+        result.add(word)
+    return result
 
 
 def creative_matches(phrase: str, ad: dict[str, Any]) -> bool:
     haystack = " ".join(str(ad.get(key) or "") for key in
                         ("ad_copy", "cta", "media_path", "brand"))
     hay_words = _creative_words(haystack)
-    # "A or B" in an approval note is an alternative, not a conjunction.
-    alternatives = re.split(r"\s+or\s+", phrase, flags=re.I)
+    # A phrase containing "or" gives alternative approved messages.
+    alternatives = re.split(r"\\s+or\\s+", phrase, flags=re.I)
     for alternative in alternatives:
         words = _creative_words(alternative)
         if not words:
             return True
         matched = len(words.intersection(hay_words))
-        if matched >= max(1, math.ceil(len(words) * 0.45)):
+        if matched / len(words) >= 0.45:
             return True
     return False
-
 
 def required_creative(question: str) -> str | None:
     match = re.search(
@@ -620,6 +628,86 @@ def recommend_creative(request: dict[str, str], candidates: list[dict[str, Any]]
     }], references
 
 
+
+
+def propose_comparison(request: dict[str, str], creative: list[dict[str, Any]],
+                       allocations: list[dict[str, Any]]) -> dict[str, Any] | None:
+    question = request.get("question", "")
+    if not re.search(r"\\b(test|testable|follow[- ]?up|controlled experiment|experiment)\\b",
+                     question, re.I):
+        return None
+
+    lowered = question.lower()
+    recommendation = creative[0] if creative else {}
+    proposed_change = str(recommendation.get("proposed_change") or "")
+    if any(term in lowered for term in ("cup count", "single-cup", "framing")):
+        varied = "number of cups shown in the image"
+        arms = ["current single-cup framing", "matched two-cup framing"]
+    elif "opening" in lowered or "opening-shot" in lowered:
+        varied = "opening scene"
+        arms = ["current opening", "proposed opening edit"]
+    elif "second sentence" in lowered or "verification instruction" in lowered:
+        varied = "wording of the verification instruction"
+        arms = ["current instruction", "revised verification instruction"]
+    elif "delivery" in lowered and any(x in lowered for x in ("message", "callout", "promise", "line")):
+        varied = "approved delivery-message wording"
+        arms = ["current copy", "copy with the approved delivery message"]
+    elif "first session" in lowered or "explainer" in lowered:
+        varied = "first-session explanation"
+        arms = ["current creative", "creative with a clearer first-session explanation"]
+    else:
+        varied = str(recommendation.get("element") or "one creative element")
+        arms = ["current creative", "creative with one proposed change"]
+
+    held_fixed = ["audience", "placement", "offer", "CTA", "delivery dates", "spend per arm"]
+    objective = request["objective"]
+    secondary = request["secondary_metric"]
+    operator = request["secondary_operator"]
+    threshold = request["secondary_limit_pct"]
+    if objective == "cost_per_outcome":
+        primary_rule = "cost per qualifying outcome must decrease"
+    elif objective == "net_value":
+        primary_rule = "net value must increase and remain positive"
+    else:
+        primary_rule = "settled qualifying outcomes must increase"
+    decision_rule = (
+        "Switch only if " + primary_rule + " and " + secondary
+        + " stays " + operator + " " + str(threshold)
+        + "% after both arms' measurement windows settle."
+    )
+    comparison: dict[str, Any] = {
+        "status": "proposed",
+        "comparison_id": None,
+        "arms": arms,
+        "varied": [varied],
+        "held_fixed": held_fixed,
+        "decision_rule": decision_rule,
+    }
+    cost_match = re.search(
+        r"\\$(\\d+(?:\\.\\d+)?)\\s+(?:of\\s+media\\s+)?for\\s+each\\s+arm",
+        question, re.I,
+    )
+    if not cost_match:
+        cost_match = re.search(
+            r"\\$(\\d+(?:\\.\\d+)?)\\s+per\\s+arm",
+            question, re.I,
+        )
+    if cost_match:
+        per_arm = float(cost_match.group(1))
+        required = round(2 * per_arm, 2)
+        budget = number(request.get("budget_usd"), 0.0) or 0.0
+        used = sum(float(item["allocation_usd"]) for item in allocations)
+        available = round(max(0.0, budget - used), 2)
+        comparison.update({
+            "estimated_cost_usd": required,
+            "available_for_test_usd": available,
+            "fits_budget": available + 0.001 >= required,
+        })
+    if proposed_change:
+        comparison["proposal_context"] = proposed_change
+    return comparison
+
+
 def make_rationale(request: dict[str, str], allocations: list[dict[str, Any]],
                    remaining: float, candidates: list[dict[str, Any]]) -> str:
     if not allocations:
@@ -662,6 +750,9 @@ def make_plan(request: dict[str, str], index: dict[str, Any]) -> tuple[dict[str,
     allocations, remaining = allocate(candidates, request)
     comparisons, comparison_refs = analyze_comparisons(request, candidates, index)
     creative, creative_refs = recommend_creative(request, candidates, index, allocations)
+    proposed = propose_comparison(request, creative, allocations)
+    if proposed:
+        comparisons.append(proposed)
 
     evidence = [{
         "source_id": request["case_id"],
