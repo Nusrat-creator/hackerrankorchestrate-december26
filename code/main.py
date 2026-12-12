@@ -105,8 +105,15 @@ def percentage(numerator: float | None, denominator: float | None) -> float | No
 def settled_report(rows: list[dict[str, Any]], cutoff: str) -> tuple[dict[str, Any] | None, bool]:
     published = [row for row in rows if before(row.get("reported_on"), cutoff)]
     settled = [row for row in published if before(row.get("settles_on"), cutoff)]
+    def has_missing_measurement(row: dict[str, Any]) -> bool:
+        if "count" in row:
+            return row.get("count") is None
+        if "numerator" in row:
+            return row.get("numerator") is None or row.get("denominator") is None
+        return False
+
     pending = any(
-        not before(row.get("settles_on"), cutoff) or row.get("count") is None
+        not before(row.get("settles_on"), cutoff) or has_missing_measurement(row)
         for row in published
     )
     if not settled:
