@@ -105,11 +105,7 @@ def percentage(numerator: float | None, denominator: float | None) -> float | No
 def settled_report(rows: list[dict[str, Any]], cutoff: str) -> tuple[dict[str, Any] | None, bool]:
     published = [row for row in rows if before(row.get("reported_on"), cutoff)]
     settled = [row for row in published if before(row.get("settles_on"), cutoff)]
-    future_report_exists = any(
-        row.get("reported_on") and str(row["reported_on"])[:10] > cutoff[:10]
-        for row in rows
-    )
-    pending = future_report_exists or any(
+    pending = any(
         not before(row.get("settles_on"), cutoff) or row.get("count") is None
         for row in published
     )
