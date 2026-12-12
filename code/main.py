@@ -387,7 +387,7 @@ def allocate(candidates: list[dict[str, Any]], request: dict[str, str]) -> tuple
         _, selected, price, projected = alternatives[0]
         return [{
             "ad_variant_id": selected["ad_id"], "scope": {"scope_id": selected["scope_id"]},
-            "allocation_usd": money(price), "projected_outcomes": projected,
+            "allocation_usd": money(price),
         }], money(budget - price)
 
     if objective == "net_value":
