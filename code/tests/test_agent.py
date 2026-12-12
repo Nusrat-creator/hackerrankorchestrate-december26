@@ -17,6 +17,7 @@ class CutoffTests(unittest.TestCase):
         selected, pending = main.settled_report(rows, "2026-12-12")
         self.assertEqual(selected["report_id"], "old")
         self.assertFalse(pending)
+        self.assertEqual(selected["count"], 7)
 
     def test_unsettled_new_report_does_not_replace_previous_settled_report(self):
         rows = [
