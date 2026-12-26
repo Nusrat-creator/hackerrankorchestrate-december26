@@ -1,0 +1,3022 @@
+{
+  "summary": {
+    "cases": 500,
+    "structural_pass": 497,
+    "review_note": 3,
+    "failed": 0,
+    "allocations": 587,
+    "allocated_usd": 62086.0,
+    "unallocated_usd": 8050.0,
+    "errors": 0,
+    "warnings": 3
+  },
+  "global_errors": [],
+  "verdicts": [
+    {
+      "case_id": "case_36",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_37",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_38",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_41",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_43",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_44",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_46",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_47",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_48",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_49",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_50",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_52",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_54",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_55",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_57",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_58",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_59",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_60",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_61",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_62",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_63",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_64",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_65",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_67",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_68",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_70",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_71",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_72",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_73",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_74",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_75",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_76",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_77",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_78",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_80",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_81",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_82",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_83",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_85",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_86",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_87",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_88",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_89",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_90",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_91",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_93",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_94",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_99",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_100",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_101",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_102",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_103",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_106",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_107",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_109",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_111",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_112",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_113",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_114",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_115",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_116",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_117",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_118",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_119",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_121",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_122",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_123",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_124",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_126",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_127",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_128",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_129",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_131",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_132",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_133",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_134",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_135",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_138",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_139",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_140",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_141",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_142",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_143",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_145",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_147",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_148",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_149",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_150",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_151",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_152",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_153",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_155",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_156",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_157",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_158",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_160",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_161",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_162",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_164",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_165",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_166",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_168",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_169",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_170",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_171",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_172",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_173",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_175",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_176",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_177",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_178",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_179",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_180",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_182",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_183",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_184",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_188",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_189",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_190",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_191",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_192",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_193",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_195",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_196",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_197",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_198",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_199",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_200",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_201",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_202",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_205",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_207",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_208",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_209",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_210",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_211",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_212",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_213",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_214",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_215",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_216",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_217",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_218",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_219",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_221",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_222",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_224",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_225",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_226",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_227",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_228",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_229",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_231",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_232",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_233",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_234",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_235",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_236",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_237",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_238",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_240",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_241",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_242",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_243",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_244",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_245",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_246",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_247",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_249",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_250",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_251",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_253",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_254",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_255",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_256",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_257",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_258",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_260",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_261",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_263",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_264",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_265",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_266",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_267",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_268",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_270",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_272",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_273",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_274",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_275",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_276",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_277",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_281",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_282",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_283",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_285",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_287",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_288",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_289",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_290",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_291",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_293",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_294",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_295",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_296",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_297",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_298",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_299",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_300",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_302",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_303",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_304",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_305",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_306",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_307",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_308",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_309",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_311",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_312",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_313",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_314",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_315",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_316",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_317",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_318",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_319",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_320",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_322",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_323",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_325",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_326",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_327",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_328",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_329",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_330",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_331",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_332",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_333",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_334",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_335",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_336",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_337",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_339",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_340",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_342",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_343",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_346",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_347",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_348",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_349",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_350",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_351",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_352",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_353",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_354",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_355",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_358",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_359",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_360",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_361",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_362",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_364",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_365",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_366",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_367",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_370",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_371",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_372",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_374",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_375",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_376",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_377",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_378",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_379",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_380",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_382",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_383",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_384",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_385",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_386",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_387",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_388",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_389",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_390",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_391",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_392",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_393",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_394",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_395",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_396",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_397",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_398",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_399",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_400",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_401",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_402",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_404",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_406",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_407",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_408",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_409",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_411",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_412",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_413",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_414",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_415",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_416",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_417",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_418",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_419",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_421",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_422",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_423",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_424",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_425",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_426",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_427",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_429",
+      "status": "PASS \u2014 REVIEW NOTE",
+      "errors": [],
+      "warnings": [
+        "No rollout allocation; inspect rationale and cutoff evidence."
+      ]
+    },
+    {
+      "case_id": "case_430",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_431",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_432",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_433",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_434",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_435",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_436",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_437",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_438",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_440",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_441",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_442",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_443",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_444",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_446",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_447",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_448",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_449",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_450",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_451",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_452",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_453",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_454",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_455",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_456",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_457",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_458",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_459",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_460",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_461",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_462",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_463",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_464",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_465",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_466",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_467",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_468",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_469",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_470",
+      "status": "PASS \u2014 REVIEW NOTE",
+      "errors": [],
+      "warnings": [
+        "No rollout allocation; inspect rationale and cutoff evidence."
+      ]
+    },
+    {
+      "case_id": "case_471",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_472",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_473",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_474",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_477",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_479",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_480",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_481",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_482",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_483",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_484",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_485",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_486",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_487",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_488",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_490",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_491",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_492",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_494",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_495",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_497",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_498",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_499",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_500",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_501",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_502",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_503",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_505",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_507",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_510",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_512",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_513",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_514",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_515",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_516",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_517",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_518",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_519",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_520",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_521",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_522",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_523",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_525",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_526",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_528",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_529",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_531",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_532",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_533",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_534",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_535",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_536",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_537",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_538",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_539",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_541",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_542",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_543",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_544",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_545",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_546",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_547",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_548",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_550",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_551",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_552",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_553",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_554",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_555",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_556",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_557",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_559",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_561",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_562",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_565",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_567",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_568",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_569",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_570",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_571",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_572",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_573",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_574",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_575",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_576",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_577",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_578",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_579",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_580",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_581",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_582",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_584",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_585",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_586",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_587",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_588",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_589",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_590",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_591",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_592",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_593",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_595",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_596",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_597",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_598",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_599",
+      "status": "PASS \u2014 REVIEW NOTE",
+      "errors": [],
+      "warnings": [
+        "No rollout allocation; inspect rationale and cutoff evidence."
+      ]
+    },
+    {
+      "case_id": "case_600",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_601",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_602",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_603",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_604",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_605",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_606",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_607",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_608",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_609",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_610",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_611",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_612",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_613",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_614",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_617",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_618",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_619",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_620",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_621",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_622",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_624",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_625",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_626",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_627",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_628",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_629",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_631",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_632",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_634",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_635",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_638",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_639",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_640",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_641",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_642",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "case_id": "case_643",
+      "status": "STRUCTURAL PASS",
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}
