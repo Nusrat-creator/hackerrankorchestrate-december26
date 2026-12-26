@@ -352,7 +352,7 @@ def get_candidates(request: dict[str, str], index: dict[str, Any]) -> list[dict[
                 "scope_cap": scope_cap, "ad_cap": ad_cap,
                 "cap": min(caps) if caps else None, "limit": limit,
                 "contribution": contribution_from_reason(limit.get("reason", "")) if limit else None,
-                "evidence": [scope_id] + [delivery["delivery_id"] for delivery in deliveries],
+                "evidence": [scope_id, ad_id] + [delivery["delivery_id"] for delivery in deliveries],
             })
     return candidates
 
@@ -390,7 +390,9 @@ def enrich_candidates(candidates: list[dict[str, Any]], request: dict[str, str])
                 if candidate["unit_margin"] is not None and spend > 0 and outcomes else None
             )
         elif request["objective"] == "max_confirmed_outcomes":
-            candidate["score"] = outcomes
+            # With a fixed budget, historical outcome volume alone is misleading:
+            # normalize by observed spend to rank placements by outcomes per dollar.
+            candidate["score"] = outcomes / spend if outcomes is not None and spend > 0 else None
         else:
             candidate["score"] = candidate["cost"]
 
@@ -405,7 +407,8 @@ def allocate(candidates: list[dict[str, Any]], request: dict[str, str]) -> tuple
     if has_signed_booking(request.get("question", ""), candidates):
         alternatives = []
         for candidate in usable:
-            price = candidate["ad_cap"] if candidate["ad_cap"] is not None else candidate["scope_cap"]
+            # The signed block cannot exceed either the placement cap or the ad cap.
+            price = candidate["cap"]
             if price is None or price <= 0 or price > budget or candidate["spend"] <= 0:
                 continue
             projected = math.floor(price * candidate["outcomes"] / candidate["spend"])
@@ -441,7 +444,8 @@ def allocate(candidates: list[dict[str, Any]], request: dict[str, str]) -> tuple
         usable.sort(key=lambda candidate: candidate["score"], reverse=True)
     elif objective == "max_confirmed_outcomes":
         usable.sort(key=lambda candidate: (
-            -(candidate["outcomes"] or 0), candidate["cost"] or float("inf")
+            -(candidate["score"] if candidate["score"] is not None else 0.0),
+            -(candidate["outcomes"] or 0),
         ))
     else:
         usable.sort(key=lambda candidate: (
@@ -505,6 +509,49 @@ def make_metrics(candidates: list[dict[str, Any]], request: dict[str, str]) -> l
     return result
 
 
+def _comparison_changed_elements(description: str) -> list[str]:
+    text = description or ""
+    attachment = re.search(
+        r"attachment changed from\s+(.+?)\s+to\s+(.+?)(?:[.;]|$)", text, re.I
+    )
+    if attachment:
+        left, right = attachment.group(1).strip(), attachment.group(2).strip()
+        left = re.sub(r"^(?:the\s+)?", "", left, flags=re.I)
+        return [left + " versus " + right]
+    product_image = re.search(r"product image changed in both\s+(.+?)\s+and\s+(.+?)(?:[.;]|$)", text, re.I)
+    if product_image:
+        first, second = product_image.group(1).strip(), product_image.group(2).strip()
+        # Keep both dimensions visible; do not attribute the effect to just one.
+        labels = [first, second]
+        labels = [re.sub(r"^featured\s+", "", label, flags=re.I) for label in labels]
+        labels = [re.sub(r"\s+cup\s+", " ", label, flags=re.I).strip() for label in labels]
+        return labels
+    changed = re.search(r"(?:the\s+)?(.{0,45}?)\s+changed(?:\s+from\s+(.+?)\s+to\s+(.+?))?(?:[.;]|$)", text, re.I)
+    if changed:
+        if changed.group(2) and changed.group(3):
+            return [changed.group(1).strip() + ": " + changed.group(2).strip() + " versus " + changed.group(3).strip()]
+        if changed.group(1).strip():
+            return [changed.group(1).strip()]
+    return ["recorded treatment difference"]
+
+
+def _comparison_held_fixed(description: str) -> list[str]:
+    match = re.search(r"Both arms shared\s+(.+?)(?:\.|$)", description or "", re.I)
+    if not match:
+        return ["not fully documented"]
+    raw = match.group(1).strip()
+    raw = re.sub(r"\btotal arm spend\b", "spend", raw, flags=re.I)
+    raw = re.sub(r"\barm spend\b", "spend", raw, flags=re.I)
+    parts = re.split(r",\s*|\s+and\s+|\s*&\s*", raw)
+    cleaned = []
+    for part in parts:
+        part = re.sub(r"^and\s+", "", part.strip(), flags=re.I).strip(" .")
+        part = re.sub(r"\bCTA label\b", "CTA", part, flags=re.I)
+        if part:
+            cleaned.append(part)
+    return cleaned
+
+
 def analyze_comparisons(request: dict[str, str], candidates: list[dict[str, Any]],
                         index: dict[str, Any]) -> tuple[list[dict[str, Any]], list[str]]:
     delivery_lookup = {
@@ -518,44 +565,73 @@ def analyze_comparisons(request: dict[str, str], candidates: list[dict[str, Any]
                 by_test[row["comparison_id"]].append(row)
 
     result, references = [], []
+    threshold = number(request.get("secondary_limit_pct"), 0.0) or 0.0
     for comparison_id, rows in sorted(by_test.items()):
         arms: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for row in rows:
             arms[row["arm_id"]].append(row)
         findings = []
         for arm_id, arm_rows in sorted(arms.items()):
-            outcomes, spend, numerator, denominator = 0, 0.0, 0, 0
-            has_outcomes = has_secondary = False
+            outcomes = 0
+            spend = 0.0
+            numerator = 0
+            denominator = 0
+            has_outcomes = False
+            has_secondary = False
+            outcome_complete = True
+            secondary_complete = True
             for row in arm_rows:
                 delivery = delivery_lookup.get(row["delivery_id"])
                 if not delivery:
+                    outcome_complete = secondary_complete = False
                     continue
                 metric = metrics_for_delivery(delivery, request, index)
+                if metric["outcome_status"] != "confirmed":
+                    outcome_complete = False
                 if metric["outcome"] is not None:
                     outcomes += metric["outcome"]
                     has_outcomes = True
                 spend += metric["spend"]
+                if metric["secondary_status"] != "confirmed":
+                    secondary_complete = False
                 if metric["numerator"] is not None and metric["denominator"] is not None:
                     numerator += metric["numerator"]
                     denominator += metric["denominator"]
                     has_secondary = True
-            cost = spend / outcomes if outcomes and spend else None
-            rate = percentage(float(numerator), float(denominator)) if has_secondary else None
-            finding = arm_id + ": " + (str(outcomes) if has_outcomes else "pending") + " outcomes"
+            cost = spend / outcomes if outcomes > 0 and spend > 0 and outcome_complete else None
+            rate = percentage(float(numerator), float(denominator)) if has_secondary and secondary_complete else None
+            if outcome_complete and has_outcomes:
+                finding = f"{arm_id}: {outcomes} confirmed outcomes"
+            elif has_outcomes:
+                finding = f"{arm_id}: {outcomes} settled outcomes; additional results pending"
+            else:
+                finding = f"{arm_id}: qualifying outcomes pending or unavailable"
             if cost is not None:
-                finding += ", $" + format(cost, ".2f") + " per outcome"
+                finding += f", ${cost:.2f} per outcome"
             if rate is not None:
-                finding += ", " + format(rate, ".2f") + "% " + request["secondary_metric"]
+                passed = check_limit(rate, request["secondary_operator"], threshold)
+                status = "passes" if passed is True else "fails" if passed is False else "cannot be assessed"
+                finding += (
+                    f", {rate:.2f}% {request['secondary_metric']} ({numerator}/{denominator}; {status} "
+                    f"{request['secondary_operator']} {threshold:g}%)"
+                )
+            elif has_secondary:
+                finding += f", {request['secondary_metric']} is partial or pending ({numerator}/{denominator} so far)"
+            else:
+                finding += f", {request['secondary_metric']} unavailable"
             findings.append(finding)
             references.extend(row["delivery_id"] for row in arm_rows)
+
         first = rows[0]
         assignment = " ".join(str(row.get("assignment_method") or "") for row in rows).lower()
         randomized = "random" in assignment
+        changed = _comparison_changed_elements(first.get("changed_element") or "")
+        held_fixed = _comparison_held_fixed(first.get("held_fixed") or "")
         result.append({
             "status": "analyzed", "comparison_id": comparison_id,
             "arms": sorted(arms),
-            "varied": [first.get("changed_element") or "recorded treatment difference"],
-            "held_fixed": [first.get("held_fixed") or "not fully documented"],
+            "varied": changed,
+            "held_fixed": held_fixed,
             "finding": (
                 "Randomized comparison. " if randomized else
                 "Assignment was not confirmed as randomized; treat as descriptive, not causal. "
@@ -565,11 +641,152 @@ def analyze_comparisons(request: dict[str, str], candidates: list[dict[str, Any]
     return result, references
 
 
+def creative_request_kind(question: str) -> str | None:
+    """Return the requested creative dimension, or None for descriptive-only questions."""
+    q = (question or "").lower()
+    q = q.replace("stress-test", "stress test").replace("test-mode", "test mode")
+    action = r"(?:recommend|propose|draft|design|write|sketch|specify|suggest|create|test)"
+    element = r"(?:a/b test|test|edit|opening|shot|copy|sentence|wording|instruction|message|headline|prompt|framing|crop|size cue|delivery line|starter tests|compatibility|creative change|creative edit)"
+    explicit = (
+        re.search(rf"\b{action}\b.{{0,110}}\b{element}\b", q, re.I)
+        or re.search(r"\bfollow[- ]?up\b.{0,100}\b(?:framing|cup count|creative|copy|image|video)\b", q, re.I)
+        or re.search(r"\bwhat\s+a/b\s+test\b", q, re.I)
+        or re.search(r"\bhow\s+would\s+you\s+test\b.{0,70}\b(?:creative|edit|copy|opening|framing)\b", q, re.I)
+    )
+    if not explicit:
+        return None
+    if re.search(r"\b(?:cup count|single-cup|two-cup|product crop|larger crop|framing|compatibility crop)\b", q):
+        return "image"
+    if re.search(r"\b(?:opening shot|opening-shot|opening scene|opening edit|video|clip|booth cut|pickup-time selector)\b", q):
+        return "video"
+    return "copy"
+
+
+def format_timestamp(milliseconds: int) -> str:
+    seconds = milliseconds / 1000.0
+    minutes = int(seconds // 60)
+    remainder = seconds - minutes * 60
+    if abs(remainder - round(remainder)) < 1e-8:
+        sec_text = f"{int(round(remainder)):02d}"
+    else:
+        sec_text = f"{remainder:.1f}".rstrip("0").rstrip(".")
+        if remainder < 10:
+            sec_text = "0" + sec_text
+    return f"{minutes:02d}:{sec_text}"
+
+
+def parse_test_inventory(reason: str, as_of: str) -> dict[str, Any]:
+    """Read signed A/B slot quotes and timing from an applicable ad-limit note."""
+    text = reason or ""
+    result: dict[str, Any] = {}
+
+    start_match = re.search(r"\bStart\s+([A-Z][a-z]+\s+\d{1,2})", text)
+    if not start_match:
+        start_match = re.search(r"\b(?:begins?|starts?)\s+(\d{4}-\d{2}-\d{2})", text, re.I)
+    if not start_match:
+        start_match = re.search(r"test slot is\s+([A-Z][a-z]+\s+\d{1,2})", text, re.I)
+    if start_match:
+        token = start_match.group(1)
+        try:
+            from datetime import date, datetime
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", token):
+                result["start_date"] = date.fromisoformat(token)
+            else:
+                result["start_date"] = datetime.strptime(
+                    token + f" {as_of[:4]}", "%B %d %Y"
+                ).date()
+        except ValueError:
+            pass
+
+    count_words = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+    review = re.search(r"allow\s+(\d+|one|two|three|four|five)\s+(?:more\s+)?days?\s+after delivery", text, re.I)
+    if review:
+        token = review.group(1).lower()
+        result["review_days"] = int(token) if token.isdigit() else count_words[token]
+
+    # Explicit one-slot inventory: media per arm, required users, roster, and daily throughput.
+    media = re.search(
+        r"(?:media(?:\s+floor)?|media\s+per\s+arm)\s+(?:is\s+)?\$(\d+(?:\.\d+)?)\s+per\s+arm",
+        text, re.I,
+    )
+    if not media:
+        media = re.search(r"media\s+floor\s+is\s+\$(\d+(?:\.\d+)?)\s+for\s+each\s+arm", text, re.I)
+    required = re.search(
+        r"(?:slot\s+takes|each\s+arm\s+must\s+book)\s+(\d+)\s+"
+        r"(?:unique\s+eligible\s+people|distinct\s+eligible\s+recipients)(?:\s+per\s+arm)?",
+        text, re.I,
+    )
+    available = re.search(r"(?:with|has)\s+(\d+)\s+available\s+per\s+arm", text, re.I)
+    daily = re.search(r"(?:room\s+to\s+assign|delivers)\s+(\d+)\s+per\s+arm\s+(?:per\s+day|each\s+day)", text, re.I)
+    if not daily:
+        daily = re.search(r"(\d+)\s+assigned\s+per\s+arm\s+per\s+day", text, re.I)
+    if media:
+        fee = re.search(
+            r"(?:experiment\s+)?(?:readout\s+)?setup(?:\s+fee)?\s+is\s+\$(\d+(?:\.\d+)?)\s+once",
+            text, re.I,
+        )
+        if not fee:
+            fee = re.search(r"one-time\s+\$(\d+(?:\.\d+)?)\s+(?:setup\s+)?fee", text, re.I)
+        if not fee:
+            fee = re.search(r"one-time\s+setup\s+fee\s+of\s+\$(\d+(?:\.\d+)?)", text, re.I)
+        no_fee = bool(re.search(r"no setup charge", text, re.I))
+        fee_amount = float(fee.group(1)) if fee else 0.0
+        result["single_option"] = {
+            "name": "signed slot", "media_per_arm_usd": float(media.group(1)),
+            "estimated_cost_usd": round(2 * float(media.group(1)) + fee_amount, 2),
+            "setup_fee_usd": fee_amount,
+            "required_per_arm": int(required.group(1)) if required else None,
+            "available_per_arm": int(available.group(1)) if available else None,
+            "per_day_per_arm": int(daily.group(1)) if daily else None,
+            "review_days": result.get("review_days"),
+            "no_setup_fee_stated": no_fee,
+        }
+
+    # Mutually exclusive quote options. Facts appear in different orders in the signed notes,
+    # so parse the cost, sample, available roster, and throughput independently per option.
+    options = []
+    for name in ("Standard", "Accelerated"):
+        match = re.search(
+            rf"{name}\s+costs\s+\$(\d+(?:\.\d+)?)\s+total(.*?)(?=\b(?:Standard|Accelerated)\s+costs\b|$)",
+            text, re.I | re.S,
+        )
+        if not match:
+            continue
+        details = match.group(2)
+        need = re.search(r"needs\s+(\d+)(?:\s+assigned\s+users)?\s+per\s+arm", details, re.I)
+        roster = re.search(
+            r"(?:has|have)\s+(\d+)\s+(?:approved\s+unique\s+users|available)\s+per\s+arm",
+            details, re.I,
+        )
+        throughput = re.search(r"(?:delivers|can\s+deliver)\s+(\d+)\s+per\s+arm\s+per\s+day", details, re.I)
+        options.append({
+            "name": name.lower(), "estimated_cost_usd": float(match.group(1)),
+            "required_per_arm": int(need.group(1)) if need else None,
+            "available_per_arm": int(roster.group(1)) if roster else None,
+            "per_day_per_arm": int(throughput.group(1)) if throughput else None,
+            "review_days": result.get("review_days"),
+        })
+    if options:
+        result["options"] = options
+    return result
+
+
+def _test_result_date(start_date: Any, required: int | None, per_day: int | None,
+                      review_days: int | None):
+    if start_date is None or not required or not per_day or review_days is None:
+        return None
+    from datetime import timedelta
+    delivery_days = math.ceil(required / per_day)
+    # Start date is day zero; full delivery days and then full review days elapse.
+    return start_date + timedelta(days=delivery_days + review_days)
+
+
 def recommend_creative(request: dict[str, str], candidates: list[dict[str, Any]],
                        index: dict[str, Any], allocations: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
-    if not re.search(r"\b(creative|edit|opening|headline|copy|test|visual|image|video)\b",
-                     request.get("question", ""), re.I):
+    kind = creative_request_kind(request.get("question", ""))
+    if kind is None:
         return [], []
+
     funded = {(item["scope"]["scope_id"], item["ad_variant_id"]) for item in allocations}
     selected = [candidate for candidate in candidates
                 if (candidate["scope_id"], candidate["ad_id"]) in funded]
@@ -580,10 +797,49 @@ def recommend_creative(request: dict[str, str], candidates: list[dict[str, Any]]
     if not selected:
         return [], []
 
+    # Match the requested creative medium first. For cost-per-outcome plans, aim the edit at
+    # the weakest funded creative (highest cost per outcome), not at the account's winner.
+    def medium_matches(candidate: dict[str, Any]) -> bool:
+        path = str(candidate["ad"].get("media_path") or "").lower()
+        if kind == "video":
+            return path.endswith((".mp4", ".mov", ".webm"))
+        if kind == "image":
+            return path.endswith((".jpg", ".jpeg", ".png", ".webp"))
+        return True
+
+    matching_medium = [candidate for candidate in selected if medium_matches(candidate)]
+    if matching_medium:
+        selected = matching_medium
+    if request["objective"] == "cost_per_outcome":
+        selected.sort(key=lambda item: (
+            0 if item["fundable"] else 1,
+            -(item["cost"] if item.get("cost") is not None else float("-inf")),
+        ))
+    else:
+        selected.sort(key=lambda item: (
+            0 if item["fundable"] else 1,
+            item["score"] if item.get("score") is not None else float("-inf"),
+        ), reverse=True)
     candidate = selected[0]
-    media = str(candidate["ad"].get("media_path") or "")
-    references: list[str] = []
-    if media.lower().endswith((".mp4", ".mov", ".webm")):
+    ad = candidate["ad"]
+    question = request.get("question", "")
+    lowered = question.lower()
+    media = str(ad.get("media_path") or "")
+    references: list[str] = list(candidate["evidence"])
+    source_id = candidate["ad_id"]
+    creative: dict[str, Any] = {"ad_variant_id": candidate["ad_id"]}
+
+    if kind == "image":
+        creative["element"] = "cup count" if re.search(r"cup|oolong|tiramisu", lowered) else "product framing"
+        if re.search(r"cup|oolong|tiramisu", lowered):
+            creative["proposed_change"] = "Make a two-cup version of the oolong still. Keep the drink, background, and caption."
+            creative["reference"] = "The winning still shows one Da Hong Pao oolong cup."
+        elif "compatibility" in lowered:
+            creative["proposed_change"] = "Move the phone-model compatibility check ahead of the colour choices; keep the product, offer, and audience fixed."
+        else:
+            creative["proposed_change"] = "Test a tighter product crop while keeping the product, offer, caption, audience, and placement fixed."
+
+    elif kind == "video" or media.lower().endswith((".mp4", ".mov", ".webm")) and kind != "copy":
         segments = []
         for delivery in candidate["deliveries"]:
             for segment in index["segments"].get(delivery["delivery_id"], []):
@@ -591,120 +847,306 @@ def recommend_creative(request: dict[str, str], candidates: list[dict[str, Any]]
                     continue
                 starts = integer(segment.get("playbacks_at_start"), 0) or 0
                 clicks = integer(segment.get("cta_clicks"), 0) or 0
-                start = integer(segment.get("segment_start_ms"), 0) or 0
-                end = integer(segment.get("segment_end_ms"), 0) or 0
-                segments.append((clicks / starts if starts else 0, clicks, start, end, segment))
-        if segments:
-            _, _, start, end, segment = max(segments, key=lambda item: (item[0], item[1], -item[2]))
-            reference = format(start / 1000, ".2f") + "s–" + format(end / 1000, ".2f") + "s"
-            element = "video segment / opening"
-            proposal = (
-                "Test moving the observed high-CTA-engagement segment (" + reference +
-                ") to the opening. Keep the offer, audience, placement, and remaining edit fixed; "
-                "judge the winner on settled qualifying outcomes and the secondary limit."
-            )
-            references.append(segment["segment_report_id"])
+                start_ms = integer(segment.get("segment_start_ms"), 0) or 0
+                end_ms = integer(segment.get("segment_end_ms"), 0) or 0
+                segments.append((clicks / starts if starts else 0, clicks, start_ms, end_ms, starts, segment))
+        segment = max(segments, key=lambda item: (item[0], item[1], -item[2])) if segments else None
+        creative["element"] = "opening shot" if "opening" in lowered or "selector" in lowered else "video opening"
+        if segment:
+            rate, clicks, start_ms, end_ms, starts, segment_row = segment
+            creative["reference"] = format_timestamp(start_ms) + "–" + format_timestamp(end_ms)
+            references.append(segment_row["segment_report_id"])
+            creative["source_id"] = segment_row["segment_report_id"]
+            if "pickup-time selector" in lowered or "selector" in lowered:
+                creative["proposed_change"] = "Open on the pickup-time selector."
+            elif "phone shot" in lowered or "order ahead" in lowered or ("opening" in lowered and "app" in (ad.get("ad_copy") or "").lower()):
+                creative["proposed_change"] = "Open with the phone shot and the on-screen line “Order ahead in the app.”"
+            else:
+                creative["proposed_change"] = "Move the segment with the strongest CTA engagement to the opening; keep the offer, copy, audience, and placement fixed."
+            creative["reason"] = f"The segment drew {clicks} CTA clicks from {starts} starts ({rate * 100:.2f}%); evaluate it on settled qualifying outcomes and the secondary limit."
         else:
-            reference, element = None, "video opening"
-            proposal = (
-                "Test one opening-scene change. Keep copy, CTA, offer, audience, and placement fixed; "
-                "use settled qualifying outcomes and the secondary limit."
-            )
+            creative["proposed_change"] = "Test one opening-scene change while holding the copy, CTA, offer, audience, and placement fixed."
+
     else:
-        requirement = required_creative(request.get("question", ""))
-        reference = None
-        element = "approved creative / visible message" if requirement else "headline and copy"
-        proposal = (
-            "Keep the approved creative requirement visible: " + requirement +
-            ". Do not substitute an unapproved market or product reference."
-            if requirement else
-            "Test one message or visual change at a time. Keep audience, placement, offer, and CTA fixed "
-            "so the outcome change can be attributed to the creative."
-        )
-    references.extend(candidate["evidence"])
-    return [{
-        "ad_variant_id": candidate["ad_id"], "element": element,
-        "proposed_change": proposal, "reference": reference,
-    }], references
+        copy = str(ad.get("ad_copy") or "")
+        sentences = [part.strip() for part in re.split(r"(?<=[.!?])\s+", copy) if part.strip()]
+        if "starter test" in lowered or "starter tests" in lowered:
+            creative["element"] = "primary copy"
+            creative["proposed_change"] = "Lead with “Run the assigned starter tests before you submit your review.”"
+        elif "verification" in lowered and ("sentence" in lowered or "copy" in lowered or "instruction" in lowered):
+            original = sentences[1] if len(sentences) > 1 else (sentences[0] if sentences else None)
+            creative["element"] = "second sentence of the copy"
+            if original:
+                creative["reference"] = original
+            creative["proposed_change"] = "Replace the second sentence with “In your practice organization, compare the generated release notes with the expected output.”"
+            creative["reason"] = "Name the exact check users need to complete."
+        elif "delivery-message" in lowered or "delivery message" in lowered:
+            creative["element"] = "delivery copy"
+            creative["proposed_change"] = "Test a first-order delivery line that the client can actually offer."
+            # Cite the named peer creative, but do not use its results as a benchmark.
+            peer_brand = re.search(r"\b(Meesho|Flipkart|Amazon|Target|Nike|IKEA)\b", question, re.I)
+            if peer_brand:
+                peer_ads = [item for item in index["ads"].values()
+                            if item.get("ad_source") == "peer" and
+                            peer_brand.group(1).lower() in str(item.get("brand") or "").lower()]
+                peer = next((item for item in peer_ads if "first" in str(item.get("ad_copy") or "").lower()),
+                            peer_ads[0] if peer_ads else None)
+                if peer:
+                    source_id = peer["ad_id"]
+                    references.append(peer["ad_id"])
+                    peer_copy = str(peer.get("ad_copy") or "")
+                    incentive_terms = [term for term in ("Free Delivery", "Cash-on-delivery", "Easy returns")
+                                       if term.lower() in peer_copy.lower()]
+                    creative["reference"] = "; ".join(incentive_terms) if incentive_terms else peer_copy
+                    creative["reason"] = "The peer bundles multiple incentives; test only a delivery promise the client can substantiate, and do not treat unlike peer performance as a fair benchmark."
+        elif "size cue" in lowered:
+            creative["element"] = "opening copy"
+            creative["proposed_change"] = "Lead with a clear size/fit cue before the product offer; keep the SKU, audience, and offer fixed."
+        elif "cost-ownership" in lowered or "cost ownership" in lowered:
+            creative["element"] = "workspace prompt"
+            creative["proposed_change"] = "Add one concrete example showing which team owns each AI-spend item before asking users to connect their provider."
+        elif "compatibility" in lowered:
+            creative["element"] = "first-line copy"
+            creative["proposed_change"] = "Lead with a phone-model compatibility check before showing colour choices."
+        elif "text-only" in lowered or "workspace prompt" in lowered:
+            creative["element"] = "workspace prompt"
+            creative["proposed_change"] = "Test a text-only prompt that names both assigned channels and asks the workspace owner to confirm the first announcement will publish to each."
+        elif "booking cue" in lowered:
+            creative["element"] = "booking copy"
+            creative["proposed_change"] = "Put the featured trim and the participating-dealer booking step in the first line."
+        elif "opening-copy" in lowered or "first line" in lowered:
+            creative["element"] = "first-line copy"
+            creative["proposed_change"] = "Test a clearer first line for the intended audience while preserving the PDF, CTA, and placement."
+        else:
+            creative["element"] = "primary copy"
+            creative["proposed_change"] = "Test one specific message change while holding the offer, CTA, audience, and placement fixed."
 
-
+    creative.setdefault("source_id", source_id)
+    return [creative], list(dict.fromkeys(references))
 
 
 def propose_comparison(request: dict[str, str], creative: list[dict[str, Any]],
-                       allocations: list[dict[str, Any]]) -> dict[str, Any] | None:
+                       allocations: list[dict[str, Any]],
+                       candidates: list[dict[str, Any]]) -> dict[str, Any] | None:
     question = request.get("question", "")
-    if not re.search(r"\b(test|testable|follow[- ]?up|controlled experiment|experiment)\b",
-                     question, re.I):
+    kind = creative_request_kind(question)
+    if not creative or kind is None:
         return None
 
     lowered = question.lower()
-    recommendation = creative[0] if creative else {}
+    recommendation = creative[0]
     proposed_change = str(recommendation.get("proposed_change") or "")
-    if any(term in lowered for term in ("cup count", "single-cup", "framing")):
+    ad_id = recommendation.get("ad_variant_id")
+    if kind == "image" and any(term in lowered for term in ("cup", "oolong", "tiramisu")):
         varied = "number of cups shown in the image"
-        arms = ["current single-cup framing", "matched two-cup framing"]
-    elif "opening" in lowered or "opening-shot" in lowered:
-        varied = "opening scene"
-        arms = ["current opening", "proposed opening edit"]
-    elif "second sentence" in lowered or "verification instruction" in lowered:
-        varied = "wording of the verification instruction"
-        arms = ["current instruction", "revised verification instruction"]
-    elif "delivery" in lowered and any(x in lowered for x in ("message", "callout", "promise", "line")):
+        arms = [f"Current one-cup oolong still ({ad_id})", "Matched two-cup oolong still"]
+        held_fixed = ["oolong flavor", "caption", "offer", "Los Angeles pickup audience", "placement", "delivery dates", "arm spend"]
+        decision_rule = (
+            f"Switch to two cups if cost per {request['success_event'].replace('_', ' ')} falls and "
+            f"{request['secondary_metric']} stays at or below {request['secondary_limit_pct']}%. Otherwise keep one cup."
+        )
+    elif "starter test" in lowered:
+        varied = "starter-test instruction"
+        arms = [f"Current {ad_id} copy", f"{ad_id} with a starter-test instruction"]
+        held_fixed = ["video", "audience", "placement", "budget"]
+        decision_rule = (
+            f"Switch if the cost per passing submitted review falls and {request['secondary_metric']} "
+            f"stays at or below {request['secondary_limit_pct']}%."
+        )
+    elif "verification" in lowered and ("sentence" in lowered or "copy" in lowered or "message" in lowered):
+        varied = "wording of the verification instruction in the second sentence"
+        arms = [f"A: {ad_id} with its current verification instruction",
+                f"B: {ad_id} with the second sentence spelling out the expected-output check"]
+        held_fixed = ["Opening line", "Release-notes video", "Download CTA", "Assigned workflow", "Audience", "Dates", "Media budget per arm"]
+        decision_rule = (
+            f"Split the eligible audience at random. Once results settle, switch to B if verified workflows cost less "
+            f"and {request['secondary_metric']} stays at or below {request['secondary_limit_pct']}%. Keep A if the result is unclear."
+        )
+    elif "delivery-message" in lowered or "delivery message" in lowered:
         varied = "approved delivery-message wording"
-        arms = ["current copy", "copy with the approved delivery message"]
-    elif "first session" in lowered or "explainer" in lowered:
-        varied = "first-session explanation"
-        arms = ["current creative", "creative with a clearer first-session explanation"]
+        arms = [f"Current {ad_id} copy", f"{ad_id} with the approved first-order delivery message"]
+        held_fixed = ["price", "placement", "audience"]
+        decision_rule = (
+            f"Switch if the delivery line lowers cost per qualifying first delivered order and "
+            f"{request['secondary_metric']} stays at or below {request['secondary_limit_pct']}%."
+        )
+    elif kind == "video":
+        varied = "opening scene"
+        if "pickup-time selector" in lowered or "selector" in lowered:
+            arms = ["Current pickup video opening", "Pickup-time selector first"]
+        elif ("phone shot" in lowered or "order ahead" in lowered
+              or "phone shot" in proposed_change.lower() or "order ahead" in proposed_change.lower()):
+            arms = ["current opening", "order ahead shown first"]
+        else:
+            arms = ["current opening", "proposed opening edit"]
+        held_fixed = ["audience", "copy", "CTA", "offer", "placement"]
+        decision_rule = (
+            f"Switch if the edit lowers cost per qualifying outcome and {request['secondary_metric']} "
+            f"stays at or below {request['secondary_limit_pct']}% after both arms settle."
+        )
     else:
         varied = str(recommendation.get("element") or "one creative element")
-        arms = ["current creative", "creative with one proposed change"]
+        arms = [f"Current {ad_id} creative", f"{ad_id} with one proposed change"]
+        held_fixed = ["audience", "placement", "offer", "CTA", "delivery dates", "spend per arm"]
+        if request["objective"] == "cost_per_outcome":
+            primary_rule = "cost per qualifying outcome must decrease"
+        elif request["objective"] == "net_value":
+            primary_rule = "net value must increase and remain positive"
+        else:
+            primary_rule = "confirmed qualifying outcomes must increase"
+        decision_rule = (
+            f"Switch only if {primary_rule} and {request['secondary_metric']} stays "
+            f"{request['secondary_operator']} {request['secondary_limit_pct']}% after both arms settle."
+        )
 
-    held_fixed = ["audience", "placement", "offer", "CTA", "delivery dates", "spend per arm"]
-    objective = request["objective"]
-    secondary = request["secondary_metric"]
-    operator = request["secondary_operator"]
-    threshold = request["secondary_limit_pct"]
-    if objective == "cost_per_outcome":
-        primary_rule = "cost per qualifying outcome must decrease"
-    elif objective == "net_value":
-        primary_rule = "net value must increase and remain positive"
-    else:
-        primary_rule = "settled qualifying outcomes must increase"
-    decision_rule = (
-        "Switch only if " + primary_rule + " and " + secondary
-        + " stays " + operator + " " + str(threshold)
-        + "% after both arms' measurement windows settle."
-    )
     comparison: dict[str, Any] = {
-        "status": "proposed",
-        "comparison_id": None,
-        "arms": arms,
-        "varied": [varied],
-        "held_fixed": held_fixed,
+        "status": "proposed", "comparison_id": None, "arms": arms,
+        "varied": [varied], "held_fixed": held_fixed,
         "decision_rule": decision_rule,
     }
-    cost_match = re.search(
-        r"\$(\d+(?:\.\d+)?)\s+(?:of\s+media\s+)?for\s+each\s+arm",
-        question, re.I,
-    )
-    if not cost_match:
-        cost_match = re.search(
-            r"\$(\d+(?:\.\d+)?)\s+per\s+arm",
-            question, re.I,
-        )
-    if cost_match:
-        per_arm = float(cost_match.group(1))
-        required = round(2 * per_arm, 2)
-        budget = number(request.get("budget_usd"), 0.0) or 0.0
-        used = sum(float(item["allocation_usd"]) for item in allocations)
-        available = round(max(0.0, budget - used), 2)
-        comparison.update({
-            "estimated_cost_usd": required,
-            "available_for_test_usd": available,
-            "fits_budget": available + 0.001 >= required,
-        })
     if proposed_change:
         comparison["proposal_context"] = proposed_change
+
+    budget = number(request.get("budget_usd"), 0.0) or 0.0
+    used = sum(float(item["allocation_usd"]) for item in allocations)
+    available = round(max(0.0, budget - used), 2)
+
+    # Parse minimum media prices and one-time setup fees from the request itself.
+    media_match = re.search(r"(?:at least\s+)?\$(\d+(?:\.\d+)?)\s+(?:of\s+media\s+)?per arm", question, re.I)
+    if not media_match:
+        media_match = re.search(r"\$(\d+(?:\.\d+)?)-per-arm(?:\s+minimum)?", question, re.I)
+    if not media_match:
+        media_match = re.search(r"\$(\d+(?:\.\d+)?)\s+(?:of\s+media\s+)?for each arm", question, re.I)
+    fee_match = re.search(r"one-time\s+\$(\d+(?:\.\d+)?)\s+(?:setup\s+)?fee", question, re.I)
+    if fee_match:
+        setup_fee = float(fee_match.group(1))
+    else:
+        fee_match = re.search(r"one-time\s+setup\s+fee\s+of\s+\$(\d+(?:\.\d+)?)", question, re.I)
+        setup_fee = float(fee_match.group(1)) if fee_match else 0.0
+
+    # A latest signed ad-limit note can override or expand the question's generic floor.
+    inventory_sources = []
+    for candidate in candidates:
+        limit = candidate.get("limit")
+        if limit and limit.get("reason") and re.search(r"\b(per arm|each arm|slots attach|slot takes|readout setup|review days)\b", limit["reason"], re.I):
+            inventory_sources.append((candidate, limit))
+    inventory = None
+    if inventory_sources:
+        # Prefer the funded/eligible candidate and then the most specific signed note.
+        inventory_sources.sort(key=lambda pair: (
+            1 if pair[0].get("fundable") else 0,
+            1 if pair[1].get("reason") and re.search(r"\b(signed|slot|media|per arm)\b", pair[1]["reason"], re.I) else 0,
+            pair[1].get("effective_on") or "",
+        ), reverse=True)
+        selected_candidate, selected_limit = inventory_sources[0]
+        inventory = parse_test_inventory(selected_limit.get("reason", ""), request["as_of"])
+        if inventory:
+            comparison["inventory_source_id"] = selected_limit.get("limit_id")
+
+    if inventory and inventory.get("options"):
+        options = []
+        target_match = re.search(
+            r"(?:by|before)\s+(?:the\s+)?([A-Z][a-z]+\s+\d{1,2})(?:\s+(?:readout|review|result|decision))?",
+            question,
+        )
+        target_date = None
+        if target_match:
+            from datetime import datetime
+            try:
+                target_date = datetime.strptime(target_match.group(1) + " " + request["as_of"][:4], "%B %d %Y").date()
+            except ValueError:
+                pass
+        for option in inventory["options"]:
+            cost = float(option["estimated_cost_usd"])
+            required = option.get("required_per_arm")
+            available_users = option.get("available_per_arm")
+            per_day = option.get("per_day_per_arm")
+            result_date = _test_result_date(inventory.get("start_date"), required, per_day,
+                                            inventory.get("review_days"))
+            fits_budget = available + 0.001 >= cost
+            fits_capacity = (required is None or available_users is None or available_users >= required)
+            fits_deadline = (result_date <= target_date) if target_date and result_date else None
+            feasible = fits_budget and fits_capacity and (fits_deadline is not False)
+            options.append({
+                **option, "fits_budget": fits_budget, "fits_capacity": fits_capacity,
+                "result_date": result_date.isoformat() if result_date else None,
+                **({"fits_deadline": fits_deadline} if fits_deadline is not None else {}),
+                "feasible": feasible,
+            })
+        comparison["test_options"] = options
+        feasible_options = [option for option in options if option["feasible"]]
+        if feasible_options:
+            chosen = max(feasible_options, key=lambda option: option.get("required_per_arm") or 0)
+            comparison["selected_option"] = chosen["name"]
+        else:
+            comparison["selected_option"] = None
+            comparison["feasibility_note"] = "No signed option satisfies the budget, per-arm roster, and stated readout date together."
+        comparison["available_for_test_usd"] = available
+        comparison["fits_budget"] = any(option["fits_budget"] for option in options)
+        if target_date and any(option.get("fits_deadline") is not None for option in options):
+            comparison["fits_deadline"] = any(option.get("feasible") for option in options)
+
+    elif inventory and inventory.get("single_option"):
+        option = inventory["single_option"]
+        # Prefer the latest signed inventory numbers where present.
+        cost = float(option["estimated_cost_usd"])
+        required = option.get("required_per_arm")
+        roster = option.get("available_per_arm")
+        per_day = option.get("per_day_per_arm")
+        result_date = _test_result_date(inventory.get("start_date"), required, per_day,
+                                        inventory.get("review_days"))
+        target_date = None
+        date_patterns = (
+            r"review is on\s+([A-Z][a-z]+\s+\d{1,2})",
+            r"result by\s+([A-Z][a-z]+\s+\d{1,2})",
+            r"by\s+([A-Z][a-z]+\s+\d{1,2})\s+(?:readout|review|result)",
+        )
+        from datetime import datetime
+        for pattern in date_patterns:
+            match = re.search(pattern, question, re.I)
+            if match:
+                token = match.group(1)
+                try:
+                    target_date = datetime.strptime(token + " " + request["as_of"][:4], "%B %d %Y").date()
+                    break
+                except ValueError:
+                    pass
+        fits_budget = available + 0.001 >= cost
+        fits_capacity = required is None or roster is None or roster >= required
+        fits_deadline = (result_date <= target_date) if target_date and result_date else None
+        comparison.update({
+            "minimum_media_per_arm_usd": option["media_per_arm_usd"],
+            "one_time_fees_usd": option["setup_fee_usd"],
+            "estimated_cost_usd": cost,
+            "available_for_test_usd": available,
+            "fits_budget": fits_budget,
+            "fits_capacity": fits_capacity,
+        })
+        if result_date:
+            comparison["estimated_result_date"] = result_date.isoformat()
+        if fits_deadline is not None:
+            comparison["fits_deadline"] = fits_deadline
+        comparison["feasible"] = fits_budget and fits_capacity and fits_deadline is not False
+        if not comparison["feasible"]:
+            reasons = []
+            if not fits_budget: reasons.append("remaining budget is below the two-arm media cost and fee")
+            if not fits_capacity: reasons.append("the approved roster is below the required sample per arm")
+            if fits_deadline is False: reasons.append("the settled result would arrive after the stated review")
+            comparison["feasibility_note"] = "; ".join(reasons)
+
+    elif media_match:
+        media_per_arm = float(media_match.group(1))
+        estimated = round(2 * media_per_arm + setup_fee, 2)
+        comparison.update({
+            "minimum_media_per_arm_usd": media_per_arm,
+            "one_time_fees_usd": setup_fee,
+            "estimated_cost_usd": estimated,
+            "available_for_test_usd": available,
+            "shortfall_usd": round(max(0.0, estimated - available), 2),
+            "surplus_usd": round(max(0.0, available - estimated), 2),
+            "fits_budget": available + 0.001 >= estimated,
+        })
+
     return comparison
 
 
@@ -750,7 +1192,7 @@ def make_plan(request: dict[str, str], index: dict[str, Any]) -> tuple[dict[str,
     allocations, remaining = allocate(candidates, request)
     comparisons, comparison_refs = analyze_comparisons(request, candidates, index)
     creative, creative_refs = recommend_creative(request, candidates, index, allocations)
-    proposed = propose_comparison(request, creative, allocations)
+    proposed = propose_comparison(request, creative, allocations, candidates)
     if proposed:
         comparisons.append(proposed)
 

@@ -27,7 +27,9 @@ python code/main.py --requests dataset/sample_marketing_requests.csv --output /t
 - Keeps pending/unavailable values distinct from measured zeroes.
 - Applies scope eligibility, scope and ad caps, the client's secondary-metric operator, and the primary objective.
 - Uses signed contribution/booking terms present in a request or applicable ad-limit record for net-value/fixed-booking cases.
-- Reports completed A/B comparisons from the recorded arm assignment and uses video segment engagement when proposing an opening edit.
+- Gates creative changes on explicit user intent, matches copy/image/video requests to eligible creatives, and uses timestamped video-segment evidence for opening edits.
+- Reports completed A/B arm outcomes, cost per outcome, secondary-metric counts and threshold checks, while flagging non-randomized comparisons as descriptive.
+- Estimates proposed-test feasibility from signed prices, one-time fees, per-arm inventory, throughput, review windows, deadlines, and the remaining budget.
 - Emits evidence source IDs and a per-case trace for review.
 
 ## Evaluation

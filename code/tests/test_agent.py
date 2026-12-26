@@ -86,6 +86,85 @@ class DecisionRuleTests(unittest.TestCase):
         self.assertTrue(main.creative_matches(requirement, approved))
         self.assertFalse(main.creative_matches(requirement, unrelated))
 
+    def test_descriptive_mention_of_creative_or_stress_test_does_not_trigger_edit(self):
+        self.assertIsNone(main.creative_request_kind("The creative performed well in the stress-test cohort."))
+        self.assertIsNone(main.creative_request_kind("Review the test-mode report and book the slot."))
+
+    def test_explicit_copy_request_stays_copy_for_video_ad(self):
+        self.assertEqual(
+            main.creative_request_kind("Write a testable sentence that tells developers when to run the starter tests."),
+            "copy",
+        )
+
+    def test_explicit_timestamped_opening_and_image_followups_are_classified(self):
+        self.assertEqual(
+            main.creative_request_kind("Propose a single opening-shot test with a timestamp."), "video"
+        )
+        self.assertEqual(
+            main.creative_request_kind("Specify a follow-up that can isolate the single-cup framing claim."),
+            "image",
+        )
+
+    def test_signed_single_slot_includes_setup_fee_capacity_and_timing(self):
+        note = (
+            "Start January 28. The agreed media floor is $22 for each arm and "
+            "the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, "
+            "with 34 available per arm in total and 18 assigned per arm per day. "
+            "Allow two days after delivery for fulfillment reports."
+        )
+        parsed = main.parse_test_inventory(note, "2026-01-27")
+        option = parsed["single_option"]
+        self.assertEqual(option["media_per_arm_usd"], 22.0)
+        self.assertEqual(option["setup_fee_usd"], 6.0)
+        self.assertEqual(option["estimated_cost_usd"], 50.0)
+        self.assertEqual(option["required_per_arm"], 15)
+        self.assertEqual(option["available_per_arm"], 34)
+        self.assertEqual(option["per_day_per_arm"], 18)
+        self.assertEqual(option["review_days"], 2)
+        self.assertEqual(parsed["start_date"].isoformat(), "2026-01-28")
+
+    def test_signed_options_parse_both_orders_and_compute_result_date(self):
+        note = (
+            "Start February 22 and allow two more days after delivery for reports. "
+            "Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, "
+            "and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, "
+            "can deliver 16 per arm per day, and has 17 approved unique users per arm in total."
+        )
+        parsed = main.parse_test_inventory(note, "2026-02-22")
+        standard, accelerated = parsed["options"]
+        self.assertEqual((standard["required_per_arm"], standard["available_per_arm"], standard["per_day_per_arm"]), (24, 30, 12))
+        self.assertEqual((accelerated["required_per_arm"], accelerated["available_per_arm"], accelerated["per_day_per_arm"]), (16, 17, 16))
+        self.assertEqual(main._test_result_date(parsed["start_date"], 24, 12, 2).isoformat(), "2026-02-26")
+        self.assertEqual(main._test_result_date(parsed["start_date"], 16, 16, 2).isoformat(), "2026-02-25")
+
+    def test_max_confirmed_outcomes_is_normalized_by_spend(self):
+        candidate = {
+            "outcomes": 20, "spend": 100.0, "contribution": None, "cap": 100.0,
+            "scope": {"eligible": True}, "scope_id": "scope-a", "ad_id": "ad-a",
+            "meets_limit": True, "outcome_status": "confirmed", "secondary_status": "confirmed",
+            "secondary": 5.0,
+        }
+        main.enrich_candidates([candidate], {"objective": "max_confirmed_outcomes", "question": ""})
+        self.assertAlmostEqual(candidate["score"], 0.2)
+
+    def test_proposed_test_cost_reports_surplus_and_shortfall(self):
+        request = {
+            "question": "Sketch the two-arm verification-message test and calculate the shortfall against the $25-per-arm minimum.",
+            "objective": "cost_per_outcome", "success_event": "first_verified_workflow",
+            "secondary_metric": "verification_failure_rate", "secondary_operator": "<=",
+            "secondary_limit_pct": "6", "budget_usd": "150", "as_of": "2026-11-22",
+        }
+        creative = [{"ad_variant_id": "ad_139", "element": "copy", "proposed_change": "Rewrite the second sentence."}]
+        fits = main.propose_comparison(request, creative, [{"allocation_usd": 90}], [])
+        short = main.propose_comparison(request, creative, [{"allocation_usd": 120}], [])
+        self.assertEqual(fits["estimated_cost_usd"], 50.0)
+        self.assertEqual(fits["available_for_test_usd"], 60.0)
+        self.assertEqual(fits["surplus_usd"], 10.0)
+        self.assertTrue(fits["fits_budget"])
+        self.assertEqual(short["available_for_test_usd"], 30.0)
+        self.assertEqual(short["shortfall_usd"], 20.0)
+        self.assertFalse(short["fits_budget"])
+
 
 if __name__ == "__main__":
     unittest.main()
